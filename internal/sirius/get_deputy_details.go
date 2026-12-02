@@ -116,12 +116,5 @@ func (c *Client) GetDeputyDetails(ctx Context, defaultPATeam int, defaultPROTeam
 		v.ExecutiveCaseManager.IsDefault = true
 	}
 
-	if v.DeputyImportantInformation.PanelDeputyStatus.Handle == "" {
-		v.DeputyImportantInformation.PanelDeputyStatus = HandleLabel{
-			Handle: "NO",
-			Label:  "No",
-		}
-	}
-
 	return v, err
 }
