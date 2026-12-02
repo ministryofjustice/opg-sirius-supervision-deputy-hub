@@ -54,9 +54,9 @@
                             </label>
                           </div>
                             {{ $panelDeputyStatus := .DeputyDetails.DeputyImportantInformation.PanelDeputyStatus.Handle }}
-                            {{ if eq $panelDeputyStatus "NO" }}
+                            {{ if or (eq $panelDeputyStatus "NO") (eq $panelDeputyStatus "") }}
                               <div class="govuk-radios__item">
-                                <input class="govuk-radios__input" id="panel-deputy-status-no" name="panel-deputy-status" type="radio" value="NO" {{ if eq $panelDeputyStatus "NO" }} checked="true"{{end}}>
+                                <input class="govuk-radios__input" id="panel-deputy-status-no" name="panel-deputy-status" type="radio" value="NO" {{ if or (eq $panelDeputyStatus "NO") (eq $panelDeputyStatus "") }} checked="true"{{end}}>
                                 <label class="govuk-label govuk-radios__label" for="panel-deputy-status-no">
                                   No
                                 </label>
