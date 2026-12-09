@@ -9,6 +9,7 @@ import (
 
 type DeputyContactDetails struct {
 	OrganisationName string `json:"organisationName"`
+	Salutation       string `json:"salutation"`
 	DeputyFirstName  string `json:"firstname"`
 	DeputySurname    string `json:"surname"`
 	Email            string `json:"email"`
@@ -28,6 +29,8 @@ func (c *Client) UpdateDeputyContactDetails(ctx Context, deputyId int, deputyDet
 	if err != nil {
 		return err
 	}
+
+	deputyDetails.Salutation = ""
 
 	requestURL := fmt.Sprintf(SupervisionAPIPath+"/v1/deputies/%d/contact-details", deputyId)
 
