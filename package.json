@@ -34,6 +34,8 @@
         "sass": "^1.101.0"
     },
     "overrides": {
-        "cypress": "^16.2.0"
+        "cypress-axe": {
+            "cypress": "$cypress"
+        }
     }
 }
