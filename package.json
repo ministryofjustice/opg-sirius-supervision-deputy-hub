@@ -14,16 +14,15 @@
         "cypress-headless": "cypress run -b chrome",
         "cypress-build-down": "docker compose down",
         "lint": "prettier --check .",
-        "prettier": "prettier --write .",
         "fmt": "prettier --write .",
-        "watch": "npm run build:js --watch=forever"
+        "watch": "npm run build:css && npm run build:js -- --watch=forever"
     },
     "dependencies": {
         "@cypress/grep": "^7.0.0",
-        "@ministryofjustice/frontend": "^11.1.0",
+        "@ministryofjustice/frontend": "^12.0.0",
         "accessible-autocomplete": "^3.0.0",
         "govuk-frontend": "^6.0.0",
-        "opg-sirius-header": "ministryofjustice/opg-sirius-header#semver:v0.53.21"
+        "opg-sirius-header": "ministryofjustice/opg-sirius-header#semver:v0.53.29"
     },
     "devDependencies": {
         "axe-core": "^4.14.0",
@@ -35,6 +34,8 @@
         "sass": "^1.101.0"
     },
     "overrides": {
-        "cypress": "^16.2.0"
+        "cypress-axe": {
+            "cypress": "$cypress"
+        }
     }
 }
