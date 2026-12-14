@@ -104,3 +104,10 @@ function storeBackSessionVars(backIndex, href) {
 }
 
 storeBackSessionVars(sessionStorage.getItem("backIndex"), sessionStorage.getItem("href"));
+
+if (document.querySelector("#success-banner__close")) {
+    document.getElementById("success-banner__close").onclick = function (e) {
+        e.preventDefault();
+        document.getElementById("success-banner__close").closest(".moj-banner").classList.add("hide");
+    };
+}
