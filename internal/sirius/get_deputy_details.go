@@ -44,7 +44,7 @@ type DeputyImportantInformation struct {
 	Complaints                HandleLabel `json:"complaints"`
 	IndependentVisitorCharges HandleLabel `json:"independentVisitorCharges"`
 	MonthlySpreadsheet        HandleLabel `json:"monthlySpreadsheet"`
-	PanelDeputy               bool        `json:"panelDeputy"`
+	PanelDeputyStatus         HandleLabel `json:"panelDeputyStatus"`
 	ReportSystem              HandleLabel `json:"reportSystemType"`
 	OtherImportantInformation string      `json:"otherImportantInformation"`
 }
