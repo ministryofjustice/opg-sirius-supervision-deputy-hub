@@ -10,6 +10,7 @@
             {{ .PageName }}
         </h1>
         <div class="moj-button-menu">
+                {{ if .UserDetails.IsAllocations }}
                 <a
                     href="{{ prefix (printf "/%d/manage-deputy-type" .DeputyDetails.ID) }}"
                     role="button"
@@ -19,6 +20,7 @@
                     id="change-deputy-type">
                     Change deputy type
                 </a>
+                {{ end }}
                 <a
                     href="{{ prefix (printf "/%d/delete-deputy" .DeputyDetails.ID) }}"
                     role="button"
