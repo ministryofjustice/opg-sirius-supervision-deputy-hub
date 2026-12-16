@@ -14,16 +14,16 @@
         <div class="moj-timeline__description">
             <ul class="govuk-list govuk-list--bullet">
                 {{ if ne .Event.OldAssigneeName .Event.Assignee}}
-                    <li>Assigned to {{ .Event.Assignee }}</li>
+                    <li>Assigned to <b>{{ .Event.Assignee }}</b></li>
                 {{ end }}
                 {{ range .Event.Changes }}
                     {{if eq .FieldName "dueDate"}}
-                        <li>Due date {{ .NewValue }}</li>
+                        <li>Due date <b>{{ .NewValue }}</b></li>
                     {{end}}
                 {{end}}
                 {{ range .Event.Changes }}
                     {{if eq .FieldName "description"}}
-                        <li>{{ .NewValue }}</li>
+                        <li><b>{{ .NewValue }}</b></li>
                     {{end}}
                 {{end}}
             </ul>
