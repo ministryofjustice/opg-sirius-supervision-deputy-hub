@@ -34,14 +34,12 @@ func renderTemplateForManageDeputyType(client ManageDeputyType, tmpl Template) H
 
 		case http.MethodPost:
 			var err error
-
 			var deputyType = r.PostFormValue("deputy-type")
 
 			err = client.UpdateDeputyType(ctx, deputyId, deputyType)
 
 			if verr, ok := err.(sirius.ValidationError); ok {
 				vars.Errors = util.RenameErrors(verr.Errors)
-
 				return tmpl.ExecuteTemplate(w, "page", vars)
 			}
 
@@ -49,8 +47,12 @@ func renderTemplateForManageDeputyType(client ManageDeputyType, tmpl Template) H
 				return err
 			}
 
-			//Redirect to Lay Deputy hub if they are now lay
-			return Redirect(fmt.Sprintf("/lay/%d", deputyId))
+			if deputyType == "LAY" {
+				//Redirect to Lay Deputy hub if they are now lay
+				return Redirect(fmt.Sprintf("/lay/%d", deputyId))
+			}
+			return Redirect(fmt.Sprintf("/%d", deputyId))
+
 		default:
 			return StatusError(http.StatusMethodNotAllowed)
 		}
