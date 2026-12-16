@@ -14,14 +14,14 @@
         <div class="moj-timeline__description">
             <ul class="govuk-list govuk-list--bullet">
                 <li>
-                    Assigned to {{ .Event.Assignee }}
+                    Assigned to <b>{{ .Event.Assignee }}</b>
                 </li>
                 <li>
-                    Due date {{ .Event.DueDate }}
+                    Due date <b>{{ .Event.DueDate }}</b>
                 </li>
                 {{ if .Event.Description }}
                     <li>
-                        {{ .Event.Description }}
+                        <b>{{ .Event.Description }}</b>
                     </li>
                 {{ end }}
             </ul>

@@ -11,6 +11,15 @@
         </h1>
         <div class="moj-button-menu">
                 <a
+                    href="{{ prefix (printf "/%d/manage-deputy-type" .DeputyDetails.ID) }}"
+                    role="button"
+                    draggable="false"
+                    class="govuk-button moj-button-menu__item govuk-button--secondary "
+                    data-module="govuk-button"
+                    id="change-deputy-type">
+                    Change deputy type
+                </a>
+                <a
                     href="{{ prefix (printf "/%d/delete-deputy" .DeputyDetails.ID) }}"
                     role="button"
                     draggable="false"
