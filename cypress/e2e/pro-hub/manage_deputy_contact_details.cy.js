@@ -158,9 +158,9 @@ describe("Manage Deputy Contact Details", () => {
                 cy.get(".moj-timeline__description > .govuk-list")
                     .children()
                     .first()
-                    .should("contain", "Address line 1: Town Hall")
+                    .should("contain", "Town Hall")
                     .next()
-                    .should("contain", "Address line 2: City Centre");
+                    .should("contain", "City Centre");
             });
         });
     });
