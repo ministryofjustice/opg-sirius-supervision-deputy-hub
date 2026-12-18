@@ -10,7 +10,7 @@
             {{ .PageName }}
         </h1>
         <div class="moj-button-menu">
-                {{ if .UserDetails.IsAllocations }}
+                {{ if and (.UserDetails.IsAllocations) (eq .DeputyDetails.DeputySubType.SubType "PERSON") }}
                 <a
                     href="{{ prefix (printf "/%d/manage-deputy-type" .DeputyDetails.ID) }}"
                     role="button"
