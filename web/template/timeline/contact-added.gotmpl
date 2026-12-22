@@ -12,31 +12,31 @@
         <div class="moj-timeline__description">
             <ul class="govuk-list govuk-list--bullet">
                 <li>
-                    Name: {{ .Event.Contact.Name }}
+                    Name: <b>{{ .Event.Contact.Name }}</b>
                 </li> 
                 {{ if .Event.Contact.JobTitle }}
                     <li>
-                        Job title: {{ .Event.Contact.JobTitle }}
+                        Job title: <b>{{ .Event.Contact.JobTitle }}</b>
                     </li> 
                 {{ end }}
                 {{ if .Event.Contact.Email }}
                     <li>
-                        Email: {{ .Event.Contact.Email }}
+                        Email: <b>{{ .Event.Contact.Email }}</b>
                     </li>
                 {{ end }}
                 {{ if .Event.Contact.PhoneNumber }}
                     <li>
-                        Telephone: {{ .Event.Contact.PhoneNumber }}
+                        Telephone: <b>{{ .Event.Contact.PhoneNumber }}</b>
                     </li>
                 {{ end }}
                 {{ if .Event.Contact.OtherPhoneNumber }}
                     <li>
-                        Other telephone: {{ .Event.Contact.OtherPhoneNumber }}
+                        Other telephone: <b>{{ .Event.Contact.OtherPhoneNumber }}</b>
                     </li> 
                 {{ end }}
                 {{ if .Event.Contact.Notes }}
                     <li>
-                        Notes: {{ .Event.Contact.Notes }}
+                        Notes: <b>{{ .Event.Contact.Notes }}</b>
                     </li> 
                 {{ end }}
             </ul>

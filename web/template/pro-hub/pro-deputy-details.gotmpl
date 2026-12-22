@@ -10,6 +10,17 @@
             {{ .PageName }}
         </h1>
         <div class="moj-button-menu">
+                {{ if and (.UserDetails.IsAllocations) (eq .DeputyDetails.DeputySubType.SubType "PERSON") }}
+                <a
+                    href="{{ prefix (printf "/%d/manage-deputy-type" .DeputyDetails.ID) }}"
+                    role="button"
+                    draggable="false"
+                    class="govuk-button moj-button-menu__item govuk-button--secondary "
+                    data-module="govuk-button"
+                    id="change-deputy-type">
+                    Change deputy type
+                </a>
+                {{ end }}
                 <a
                     href="{{ prefix (printf "/%d/delete-deputy" .DeputyDetails.ID) }}"
                     role="button"

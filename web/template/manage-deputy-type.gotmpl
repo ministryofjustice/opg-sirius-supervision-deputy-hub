@@ -1,0 +1,65 @@
+{{ template "page" . }}
+
+{{ define "main" }}
+    {{ template "content-header" . }}
+
+    {{ template "error-summary" .Errors }}
+    <header>
+        <h1 class="govuk-heading-l  govuk-!-margin-bottom-1">
+            {{ .PageName }}
+        </h1>
+    </header>
+    <div class="govuk-grid-row">
+        <div class="govuk-grid-column-one-half">
+            <form id="deputy-type-form" method="post">
+                <input
+                    type="hidden"
+                    name="xsrfToken"
+                    value="{{ .XSRFToken }}" />
+                <div class="govuk-form-group">
+                    {{ template "error-message" (index .Errors "deputyType") }}
+                    <fieldset class="govuk-fieldset {{ if index .Errors "deputyType" }} govuk-form-group--error{{ end }}" id="f-deputyType">
+                        <legend class="govuk-fieldset__legend">
+                            Deputy type
+                        </legend>
+                        <div class="govuk-radios">
+                            <div class="govuk-radios__item">
+                                <input class="govuk-radios__input"
+                                       id="deputy-type-lay"
+                                       name="deputy-type"
+                                       type="radio"
+                                       value="LAY"
+                                        {{ if eq .DeputyType "LAY" }} checked="true"{{ end }}
+                                >
+                                <label class="govuk-label govuk-radios__label" for="deputy-type-lay">Lay</label>
+                            </div>
+                            <div class="govuk-radios__item">
+                                <input class="govuk-radios__input"
+                                       id="deputy-type-pro"
+                                       name="deputy-type"
+                                       type="radio"
+                                       value="PRO"
+                                        {{ if eq .DeputyType "PRO" }} checked="true"{{ end }}
+                                >
+                                <label class="govuk-label govuk-radios__label" for="deputy-type-pro">Professional</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="govuk-button-group govuk-!-margin-top-7">
+                    <button
+                        type="submit"
+                        class="govuk-button"
+                        data-module="govuk-button">
+                        Update deputy type
+                    </button>
+                    <a
+                        class="govuk-link"
+                        href="{{ prefix (printf "/%d" .DeputyDetails.ID) }}">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+{{ end }}

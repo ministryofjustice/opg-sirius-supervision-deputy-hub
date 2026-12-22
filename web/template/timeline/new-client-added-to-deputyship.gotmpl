@@ -13,11 +13,11 @@
 
         <div class="moj-timeline__description">
             <ul class="govuk-list govuk-list--bullet">
-                <li>Order number: {{ .Event.OrderNumber }}</li>
-                <li>Sirius ID: {{ .Event.SiriusId }}</li>
-                <li>Order type: {{ .Event.OrderType }}</li>
+                <li>Order number: <b>{{ .Event.OrderNumber }}</b></li>
+                <li>Sirius ID: <b>{{ .Event.SiriusId }}</b></li>
+                <li>Order type: <b>{{ .Event.OrderType }}</b></li>
                 {{ range .Event.Client }}
-                    <li>Client: {{ .Name }}</li>
+                    <li>Client: <b>{{ .Name }}</b></li>
                 {{ end }}
             </ul>
         </div>

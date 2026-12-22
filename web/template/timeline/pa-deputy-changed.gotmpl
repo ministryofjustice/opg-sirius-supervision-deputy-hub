@@ -12,7 +12,13 @@
         <div class="moj-timeline__description">
             <ul class="govuk-list govuk-list--bullet">
                 {{ range .Event.Changes }}
-                    <li>{{ printf "%v: %v" .FieldName .NewValue }}</li>
+                    {{ if ne (len .NewValue) 0 }}
+                        {{ if ne (len .OldValue) 0 }}
+                            <li><b>{{ printf "%v" (translate "FIELD" .FieldName)}}</b> changed from <b>{{ .OldValue }}</b> to <b>{{ .NewValue }}</b></li>
+                        {{ else }}
+                            <li><b>{{ printf "%v" (translate "FIELD" .FieldName)}}</b> set to <b>{{ .NewValue }}</b></li>
+                        {{ end }}
+                    {{ end }}
                 {{ end }}
             </ul>
         </div>

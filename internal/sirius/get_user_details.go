@@ -3,6 +3,7 @@ package sirius
 import (
 	"encoding/json"
 	"net/http"
+	"slices"
 	"strings"
 )
 
@@ -13,23 +14,15 @@ type UserDetails struct {
 }
 
 func (u UserDetails) IsFinanceManager() bool {
-	for _, role := range u.Roles {
-		if role == "Finance Manager" {
-			return true
-		}
-	}
-
-	return false
+	return slices.Contains(u.Roles, "Finance Manager")
 }
 
 func (u UserDetails) IsSystemManager() bool {
-	for _, role := range u.Roles {
-		if role == "System Admin" {
-			return true
-		}
-	}
+	return slices.Contains(u.Roles, "System Admin")
+}
 
-	return false
+func (u UserDetails) IsAllocations() bool {
+	return slices.Contains(u.Roles, "Allocate Client")
 }
 
 func (u UserDetails) IsPanelDeputyUser() bool {
